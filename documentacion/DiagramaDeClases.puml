@@ -1,0 +1,96 @@
+@startuml
+title Diagrama de Clases - Sistema de Gestion de Barberia
+
+class Cliente {
+  +Id: int
+  +Nombre: string
+  +Telefono: string
+  +Correo: string
+  +FechaRegistro: DateTime
+  +Activo: bool
+}
+
+class Empleado {
+  +Id: int
+  +Nombre: string
+  +Telefono: string
+  +Cargo: string
+  +PorcentajeComision: decimal
+  +Activo: bool
+}
+
+class Servicio {
+  +Id: int
+  +Nombre: string
+  +Descripcion: string
+  +Precio: decimal
+  +DuracionMinutos: int
+  +Activo: bool
+}
+
+class Cita {
+  +Id: int
+  +ClienteId: int
+  +EmpleadoId: int
+  +ServicioId: int
+  +FechaHora: DateTime
+  +Estado: string
+  +Precio: decimal
+}
+
+class Pago {
+  +Id: int
+  +CitaId: int
+  +Monto: decimal
+  +FechaPago: DateTime
+  +MetodoPago: string
+  +Estado: string
+}
+
+class Producto {
+  +Id: int
+  +CategoriaId: int
+  +Nombre: string
+  +Descripcion: string
+  +Cantidad: int
+  +PrecioCompra: decimal
+  +PrecioVenta: decimal
+  +StockMinimo: int
+  +Activo: bool
+}
+
+class Categoria {
+  +Id: int
+  +Nombre: string
+  +Descripcion: string
+  +Activo: bool
+}
+
+class Comision {
+  +Id: int
+  +EmpleadoId: int
+  +CitaId: int
+  +Porcentaje: decimal
+  +Monto: decimal
+  +Fecha: DateTime
+}
+
+class ConsumoProducto {
+  +Id: int
+  +CitaId: int
+  +ProductoId: int
+  +Cantidad: int
+  +Fecha: DateTime
+}
+
+Cliente "1" -- "0..*" Cita
+Empleado "1" -- "0..*" Cita
+Servicio "1" -- "0..*" Cita
+Cita "1" -- "0..*" Pago
+Categoria "1" -- "0..*" Producto
+Empleado "1" -- "0..*" Comision
+Cita "1" -- "0..1" Comision
+Cita "1" -- "0..*" ConsumoProducto
+Producto "1" -- "0..*" ConsumoProducto
+
+@enduml

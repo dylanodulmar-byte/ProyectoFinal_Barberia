@@ -1,0 +1,31 @@
+
+@startuml
+left to right direction
+
+actor Administrador
+
+rectangle "Sistema de Gestion de Barberia" {
+
+  usecase "Gestionar clientes" as UC1
+  usecase "Gestionar empleados" as UC2
+  usecase "Gestionar servicios" as UC3
+  usecase "Gestionar citas" as UC4
+  usecase "Gestionar pagos" as UC5
+  usecase "Gestionar productos" as UC6
+  usecase "Gestionar categorias" as UC7
+  usecase "Registrar consumo de productos" as UC8
+  usecase "Calcular comisiones" as UC9
+
+  Administrador --> UC1
+  Administrador --> UC2
+  Administrador --> UC3
+  Administrador --> UC4
+  Administrador --> UC5
+  Administrador --> UC6
+  Administrador --> UC7
+  Administrador --> UC8P
+  Administrador --> UC9
+}
+
+@enduml
+

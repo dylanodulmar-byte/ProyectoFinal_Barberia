@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Barberia.BLL/Barberia.BLL.csproj" />
+  <Project Path="Barberia.DAL/Barberia.DAL.csproj" />
+  <Project Path="Barberia.UI/Barberia.UI.csproj" />
+</Solution>
