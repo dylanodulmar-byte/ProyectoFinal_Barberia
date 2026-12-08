@@ -1,4 +1,4 @@
-# Sistema de Gestión de Barbería
+﻿# Sistema de Gestión de Barbería
 
 ## Descripción
 Este proyecto consiste en una aplicación de consola desarrollada en C# para administrar las operaciones principales de una barbería.
@@ -21,7 +21,7 @@ El proyecto está organizado en tres capas:
 - **Barberia.DAL:** contiene el acceso a datos y la conexión con la base de datos SQLite.
 
 ## Funcionalidades principales
-- - Registro, consulta, modificación y desactivación de clientes.
+- Registro, consulta, modificación y desactivación de clientes.
 - Gestión de empleados y servicios.
 - Registro y administración de citas.
 - Control de pagos.
