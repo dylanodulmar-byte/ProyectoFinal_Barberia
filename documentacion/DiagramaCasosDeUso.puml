@@ -1,4 +1,4 @@
-
+﻿
 @startuml
 left to right direction
 
@@ -23,9 +23,10 @@ rectangle "Sistema de Gestion de Barberia" {
   Administrador --> UC5
   Administrador --> UC6
   Administrador --> UC7
-  Administrador --> UC8P
+  Administrador --> UC8
   Administrador --> UC9
 }
 
 @enduml
+
 
