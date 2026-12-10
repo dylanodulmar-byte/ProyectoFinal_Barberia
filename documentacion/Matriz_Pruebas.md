@@ -29,7 +29,7 @@ Documentar las pruebas realizadas para comprobar el funcionamiento del sistema, 
 | CP-14 | Reportes | Consultar el reporte general | Mostrar cantidades e ingresos registrados | Verificado |
 | CP-15 | Polimorfismo | Ejecutar notificaciones por correo y SMS | Ejecutar las implementaciones correspondientes | Verificado |
 | CP-16 | Base de datos | Reiniciar la aplicación y consultar registros | Conservar los datos guardados | Correcto: el cliente Pedro Martinez siguió registrado después de reiniciar la aplicación |
-| CP-17 | Base de datos | Intentar eliminar un registro relacionado | Proteger la integridad referencial | Configuración verificada en el modelo y la migración; prueba de eliminación pendiente |
+| CP-17 | Base de datos | Intentar eliminar un registro relacionado | Proteger la integridad referencial | Correcto: SQLite rechazó eliminar el cliente ID 2 porque tenía dos citas relacionadas. Error FOREIGN KEY constraint failed. La transacción se revirtió y los datos se conservaron |
 
 ## 3. Resultados comprobados
 
@@ -68,7 +68,8 @@ A continuación se documenta un inconveniente encontrado durante la preparación
 
 ## 5. Conclusión
 
-La matriz documenta las pruebas funcionales realizadas, las validaciones de negocio, las operaciones principales y la persistencia de datos. La configuración de las restricciones de integridad referencial fue revisada en el modelo y la migración. La prueba práctica de eliminación de un registro relacionado queda pendiente.
+La matriz documenta las pruebas funcionales realizadas, las validaciones de negocio, las operaciones principales y la persistencia de datos. También se comprobó en tiempo de ejecución que SQLite aplica las restricciones de integridad referencial y evita eliminar registros que tienen relaciones dependientes.
+
 
 
 
