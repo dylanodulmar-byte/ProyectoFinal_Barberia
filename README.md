@@ -1,15 +1,18 @@
-# Sistema de Gestión de Barbería
+﻿# Sistema de Gestión de Barbería
 
 ## Integrantes del equipo
+
 - **Dylan Odulmar Gomez Mercedes** - Matrícula: 100643790
 - **Gregorix Torres** - Matrícula: 100738734
 
 ## Descripción
+
 Este proyecto consiste en una aplicación de consola desarrollada en C# para administrar las operaciones principales de una barbería.
 
 El sistema permite gestionar clientes, empleados, servicios, citas, pagos, productos, categorías, consumo de productos y comisiones.
 
 ## Tecnologías utilizadas
+
 - C#
 - .NET 10
 - Entity Framework Core
@@ -18,6 +21,7 @@ El sistema permite gestionar clientes, empleados, servicios, citas, pagos, produ
 - Git y GitHub
 
 ## Arquitectura del sistema
+
 El proyecto está organizado en tres capas:
 
 - **Barberia.UI:** contiene la interfaz de usuario y los menús.
@@ -25,6 +29,7 @@ El proyecto está organizado en tres capas:
 - **Barberia.DAL:** contiene el acceso a datos y la conexión con la base de datos SQLite.
 
 ## Funcionalidades principales
+
 - Registro, consulta, modificación y desactivación de clientes.
 - Gestión de empleados y servicios.
 - Registro y administración de citas.
@@ -34,6 +39,7 @@ El proyecto está organizado en tres capas:
 - Cálculo y registro de comisiones.
 
 ## Requisitos
+
 - Tener instalado .NET SDK 10.
 - Tener Visual Studio Code.
 - Tener conexión a internet para restaurar los paquetes necesarios la primera vez.
@@ -54,7 +60,10 @@ El proyecto está organizado en tres capas:
    `dotnet run --project Barberia.UI/Barberia.UI.csproj`
 
 ## Base de datos
+
 El sistema utiliza SQLite mediante Entity Framework Core. La base de datos Barberia_Migrada.db se incluye con el proyecto y las migraciones se aplican automáticamente al iniciar la aplicación.
 
 ## Estado del proyecto
+
 Proyecto académico desarrollado como parte de la asignatura de programación.
+
