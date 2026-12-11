@@ -1,6 +1,10 @@
-﻿# Documentación Técnica
+# Documentación Técnica
 
 ## Sistema de Gestión de Barbería
+
+## Integrantes del equipo
+- **Dylan Odulmar Gomez Mercedes** - Matrícula: 100643790
+- **Gregorix Torres** - Matrícula: 100738734
 
 
 

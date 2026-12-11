@@ -1,4 +1,8 @@
-﻿# Sistema de Gestión de Barbería
+# Sistema de Gestión de Barbería
+
+## Integrantes del equipo
+- **Dylan Odulmar Gomez Mercedes** - Matrícula: 100643790
+- **Gregorix Torres** - Matrícula: 100738734
 
 ## Descripción
 Este proyecto consiste en una aplicación de consola desarrollada en C# para administrar las operaciones principales de una barbería.
