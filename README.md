@@ -5,6 +5,12 @@
 - **Dylan Odulmar Gomez Mercedes** - Matrícula: 100643790
 - **Gregorix Torres** - Matrícula: 100738734
 
+
+## Videos de presentación y defensa
+
+- **Dylan Odulmar Gomez Mercedes:** [Ver video de la defensa](https://drive.google.com/file/d/1G8P1pS2EuGbxXpU5yz2OPwUGWVaSSCh3/view?usp=sharing)
+- **Gregorix Torres:** [Ver video de la defensa](https://youtu.be/tjtF6-kBfn4)
+
 ## Descripción
 
 Este proyecto consiste en una aplicación de consola desarrollada en C# para administrar las operaciones principales de una barbería.
@@ -66,4 +72,3 @@ El sistema utiliza SQLite mediante Entity Framework Core. La base de datos Barbe
 ## Estado del proyecto
 
 Proyecto académico desarrollado como parte de la asignatura de programación.
-
