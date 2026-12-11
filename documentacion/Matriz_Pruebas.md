@@ -1,4 +1,4 @@
-﻿# Matriz de Pruebas
+# Matriz de Pruebas
 ## Sistema de Gestión de Barbería
 
 **Proyecto:** Sistema de Gestión de Barbería  
@@ -30,6 +30,7 @@ Documentar las pruebas realizadas para comprobar el funcionamiento del sistema, 
 | CP-15 | Polimorfismo | Ejecutar notificaciones por correo y SMS | Ejecutar las implementaciones correspondientes | Verificado |
 | CP-16 | Base de datos | Reiniciar la aplicación y consultar registros | Conservar los datos guardados | Correcto: el cliente Pedro Martinez siguió registrado después de reiniciar la aplicación |
 | CP-17 | Base de datos | Intentar eliminar un registro relacionado | Proteger la integridad referencial | Correcto: SQLite rechazó eliminar el cliente ID 2 porque tenía dos citas relacionadas. Error FOREIGN KEY constraint failed. La transacción se revirtió y los datos se conservaron |
+| CP-18 | Consumos | Registrar y eliminar un consumo de producto | Descontar existencias al registrar y devolverlas al eliminar | Correcto: se registraron 2 unidades del gel de prueba (ID 4), el inventario bajó de 10 a 8 y, al eliminar el consumo ID 1, volvió a 10 unidades |
 
 ## 3. Resultados comprobados
 
@@ -58,6 +59,18 @@ Resultado observado:
 
 **Resultado:** Correcto. Se ejecutó el método sobrescrito Enviar mediante referencias del tipo abstracto Notificacion.
 
+### CP-18: Registro y eliminación de consumo
+
+Se registró un consumo de 2 unidades del producto Gel de prueba (ID 4), asociado a la cita ID 3.
+
+Resultados observados:
+- Existencia inicial: 10 unidades.
+- Después de registrar el consumo: 8 unidades.
+- Se eliminó el consumo registrado (ID 1).
+- Después de eliminarlo: 10 unidades.
+
+**Resultado:** Correcto. El sistema descontó las existencias al registrar el consumo y las restauró al eliminarlo.
+
 ## 4. Registro de errores encontrados y corregidos
 
 A continuación se documenta un inconveniente encontrado durante la preparación de la solución y la forma en que fue resuelto.
@@ -65,6 +78,7 @@ A continuación se documenta un inconveniente encontrado durante la preparación
 | Error | Descripción | Solución aplicada | Verificación |
 |---|---|---|---|
 | Archivo de solución | La solución del proyecto no estaba disponible con el nombre Barberia.sln | Se trabajó con el archivo de solución Barberia.slnx generado por Visual Studio | Se comprobó que la solución compilara correctamente con dotnet build |
+| Persistencia de consumos | El inventario y el registro del consumo se guardaban mediante operaciones separadas | Se modificó la lógica para guardar ambos cambios mediante el mismo contexto y una sola operación SaveChanges() | Compilación correcta y prueba funcional de registro, eliminación y restauración del inventario |
 
 ## 5. Conclusión
 
