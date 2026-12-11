@@ -27,6 +27,11 @@ public class ProductoRepositorio : IProductoRepositorio
             .FirstOrDefault(p => p.Id == id && p.Activo);
     }
 
+    public Producto? ObtenerPorIdIncluyendoInactivos(int id)
+    {
+        return _contexto.Productos.Find(id);
+    }
+
     public void Agregar(Producto producto)
     {
         _contexto.Productos.Add(producto);

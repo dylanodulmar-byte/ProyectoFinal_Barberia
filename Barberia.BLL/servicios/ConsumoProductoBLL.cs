@@ -43,10 +43,9 @@ public class ConsumoProductoBLL
             throw new ArgumentException("No hay suficiente existencia del producto.");
 
         producto.Cantidad -= consumo.Cantidad;
-
-        _productoRepositorio.Actualizar(producto);
-
         consumo.Fecha = DateTime.Now;
+
+        // Guarda el inventario y el consumo en una sola operación.
         _consumoRepositorio.Agregar(consumo);
     }
 
@@ -57,14 +56,17 @@ public class ConsumoProductoBLL
         if (consumo == null)
             throw new ArgumentException("El consumo no existe.");
 
-        var producto = _productoRepositorio.ObtenerPorId(consumo.ProductoId);
+        // Busca el producto aunque esté desactivado.
+        var producto = _productoRepositorio
+            .ObtenerPorIdIncluyendoInactivos(consumo.ProductoId);
 
-        if (producto != null)
-        {
-            producto.Cantidad += consumo.Cantidad;
-            _productoRepositorio.Actualizar(producto);
-        }
+        if (producto == null)
+            throw new ArgumentException(
+                "No se puede devolver el inventario: el producto no existe.");
 
+        producto.Cantidad += consumo.Cantidad;
+
+        // Devuelve el inventario y elimina el consumo en una sola operación.
         _consumoRepositorio.Eliminar(id);
     }
 }
